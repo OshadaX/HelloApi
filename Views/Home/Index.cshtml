@@ -1,5 +1,30 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Task Manager";
 }
 
-<h1>@ViewBag.Message</h1>
+<div class="task-container">
+    <div class="premium-card">
+        <h1 class="display-6 mb-4 fw-bold">Task Manager</h1>
+        
+        <div class="task-input-group">
+            <input type="text" id="taskInput" class="task-input" placeholder="What needs to be done?" aria-label="Task title">
+            <button onclick="addTask()" class="btn-premium">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add Task
+            </button>
+        </div>
+
+        <div id="taskList">
+            <!-- Tasks will be rendered here -->
+            <div class="text-center py-5" id="loadingState">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/site.js" asp-append-version="true"></script>
+}
